@@ -4,7 +4,7 @@ export default function Preloader() {
   const [visible, setVisible] = useState(true)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(false), 1150)
+    const timer = window.setTimeout(() => setVisible(false), 1270)
     return () => window.clearTimeout(timer)
   }, [])
 

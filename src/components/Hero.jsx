@@ -45,16 +45,6 @@ export default function Hero() {
       canvas.width = bounds.width * ratio
       canvas.height = bounds.height * ratio
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      const scratchCanvas = { width: bounds.width, height: bounds.height }
-      drawArtwork(context, scratchCanvas)
-      context.globalCompositeOperation = 'source-over'
-      context.fillStyle = 'rgba(20, 20, 20, .84)'
-      context.fillRect(0, 0, bounds.width, bounds.height)
-      context.fillStyle = '#c9963b'
-      context.fillRect(bounds.width * 0.08, bounds.height * 0.1, bounds.width * 0.24, 3)
-      context.fillStyle = '#f1f1f1'
-      context.font = `600 ${Math.max(12, bounds.width * 0.045)}px monospace`
-      context.fillText('SCRATCH TO REVEAL', bounds.width * 0.08, bounds.height * 0.17)
       drawArtwork(context, { width: bounds.width, height: bounds.height })
       context.globalCompositeOperation = 'source-over'
       context.fillStyle = 'rgba(20, 20, 20, .78)'

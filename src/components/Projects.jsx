@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowDownLeft, ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { projects } from '../data/portfolioData'
 
-function ProjectVisual({ project }) {
+function ProjectVisual({ project, onOpen }) {
   return (
     <div className={`project-visual visual-${project.visual}`}>
       <div className="visual-topbar"><span /><span /><span /><i>PROJECT / {project.number}</i></div>
@@ -10,6 +10,7 @@ function ProjectVisual({ project }) {
       {project.visual === 'farm' && <div className="farm-layout"><span>FRESH FROM<br />THE FARM</span><div className="farm-hills"><i /><i /><i /></div><div className="farm-badge">PATIN<br />FARM</div></div>}
       {project.visual === 'database' && <div className="database-layout"><span>ACADEMIC<br />DATA MODEL</span><div className="database-schema"><i /><i /><i /><b /><b /><b /></div></div>}
       <span className="project-preview-label">SELECTED SYSTEM / {project.year}</span>
+      <button className="project-open project-open-visual" type="button" onClick={onOpen}>Open project <ArrowUpRight size={14} strokeWidth={1.75} /></button>
     </div>
   )
 }
@@ -83,14 +84,13 @@ export default function Projects() {
             const offset = (index - active + projects.length) % projects.length
             const position = offset === 0 ? 'center' : offset === 1 ? 'right' : 'left'
             return (
-              <article className={`project-card position-${position}`} key={project.number} aria-hidden={position !== 'center'}>
-                <ProjectVisual project={project} />
+              <article className={`project-card position-${position}`} key={project.number}>
+                <ProjectVisual project={project} onOpen={() => setSelectedProject(project)} />
                 <div className="project-card-content">
                   <div className="project-category-row"><span>{project.category}</span><span>{project.year} / {project.number}</span></div>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   <div className="tag-row">{project.stack.map((item) => <span className="tech-tag" key={item}>{item}</span>)}</div>
-                  <button className="project-open" type="button" onClick={() => setSelectedProject(project)}>Open project <ArrowUpRight size={14} strokeWidth={1.75} /></button>
                 </div>
                 {position !== 'center' && <button className="project-side-hit" type="button" aria-label={`Pilih ${project.title}`} onClick={() => setActive(index)} />}
               </article>

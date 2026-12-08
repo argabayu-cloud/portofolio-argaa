@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Mail } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Link2, Mail } from 'lucide-react'
 import { contact } from '../data/portfolioData'
 
-const icons = { email: Mail, github: Github, linkedin: Linkedin, instagram: Instagram }
+const icons = { email: Mail, link: Link2 }
 
 export default function Contact() {
   const [copyState, setCopyState] = useState('Salin alamat')
