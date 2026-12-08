@@ -72,7 +72,7 @@ export default function Projects() {
   }
 
   return (
-    <section className="content-section projects-section page-wrap" id="karya" aria-labelledby="projects-title">
+    <section className="content-section projects-section portfolio-shell" id="karya" aria-labelledby="projects-title">
       <p className="section-eyebrow"><span>03</span> — KARYA PILIHAN</p>
       <div className="section-heading-row">
         <h2 className="section-title" id="projects-title">Koleksi Proyek Saya.</h2>

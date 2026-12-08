@@ -12,7 +12,7 @@ export default function Preloader() {
 
   return (
     <div className="preloader" role="status" aria-label="Memuat portofolio">
-      <div className="preloader-mark">A</div>
+      <div className="preloader-mark">A<span className="preloader-dot" /></div>
       <div className="preloader-progress"><span /></div>
       <p>OPENING PORTFOLIO &amp; SYSTEMS...</p>
     </div>

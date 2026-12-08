@@ -3,7 +3,7 @@ import { services } from '../data/portfolioData'
 
 export default function Services() {
   return (
-    <section className="content-section services-section page-wrap" id="layanan" aria-labelledby="services-title">
+    <section className="content-section services-section portfolio-shell" id="layanan" aria-labelledby="services-title">
       <p className="section-eyebrow"><span>05</span> — LAYANAN</p>
       <div className="section-heading-row">
         <h2 className="section-title" id="services-title">Yang Bisa Saya Kerjakan.</h2>

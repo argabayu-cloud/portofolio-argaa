@@ -2,7 +2,7 @@ import { experience } from '../data/portfolioData'
 
 export default function Timeline() {
   return (
-    <section className="content-section timeline-section page-wrap" id="pengalaman" aria-labelledby="timeline-title">
+    <section className="content-section timeline-section portfolio-shell" id="pengalaman" aria-labelledby="timeline-title">
       <p className="section-eyebrow"><span>04</span> — PENGALAMAN</p>
       <div className="section-heading-row">
         <h2 className="section-title" id="timeline-title">Proses &amp; Pengalaman.</h2>

@@ -3,7 +3,7 @@ import { navigation, contact } from '../data/portfolioData'
 
 export default function Footer() {
   return (
-    <footer className="site-footer page-wrap">
+    <footer className="site-footer portfolio-shell">
       <div className="footer-grid">
         <div className="footer-brand"><a className="footer-wordmark" href="#beranda">ARGA<span>.</span></a><p>Pengembang web dan sistem digital dari Bandar Lampung.</p></div>
         <div className="footer-column"><span className="footer-heading">HALAMAN</span><a href="#tentang">Tentang saya</a><a href="#keahlian">Keahlian</a><a href="#karya">Karya pilihan</a></div>

@@ -7,6 +7,8 @@ export const navigation = [
   { label: 'Bahasa', href: '#bahasa' },
 ]
 
+export const heroSummary = 'Membangun produk web modern, sistem basis data, dan solusi digital yang terstruktur, responsif, serta nyaman digunakan.'
+
 export const skills = [
   { title: 'React & Next.js', category: 'Frontend & UI', level: 'Tingkat Lanjut', description: 'Membangun antarmuka modular dan aplikasi web dengan alur data yang terstruktur.' },
   { title: 'JavaScript (ES6+) & TypeScript', category: 'Frontend & UI', level: 'Mahir', description: 'Mengembangkan fitur interaktif dengan kode yang jelas dan mudah dirawat.' },

@@ -16,11 +16,11 @@ export default function Contact() {
   }
 
   return (
-    <section className="content-section contact-section page-wrap" id="kontak" aria-labelledby="contact-title">
+    <section className="content-section contact-section portfolio-shell" id="kontak" aria-labelledby="contact-title">
       <div className="contact-panel">
         <p className="section-eyebrow"><span>07</span> — KONTAK · MARI KERJA SAMA</p>
         <div className="contact-copy">
-          <h2 className="section-title" id="contact-title">Punya Rencana Projek?<br />Mari Bicara.</h2>
+          <h2 className="section-title" id="contact-title">Punya Rencana Projek?<br /><span>Mari Bicara.</span></h2>
           <p>Ceritakan kebutuhan dan tujuan yang ingin dicapai. Kita bisa mulai dengan membahas ruang lingkup dan langkah teknis yang paling sesuai.</p>
         </div>
         <div className="contact-actions">

@@ -1,8 +1,7 @@
-.contact-section { padding-top: 114px; }
-.contact-panel { padding: clamp(30px, 5vw, 58px); border: 1px solid var(--border-hairline); border-radius: 28px; background: var(--bg-surface); }
-.contact-copy { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-top: 31px; }
-.contact-copy .section-title { font-size: clamp(37px, 5vw, 62px); }
-.contact-copy > p { max-width: 350px; margin-bottom: 4px; color: var(--text-secondary); font-size: 13px; line-height: 1.75; }
+.contact-panel { padding: 56px; border: 1px solid var(--border-hairline); border-radius: 32px; background: var(--bg-surface); }
+.contact-copy { display: flex; align-items: flex-start; flex-direction: column; gap: 18px; margin-top: 31px; }
+.contact-copy .section-title span { color: var(--accent-gold); }
+.contact-copy > p { max-width: 500px; margin: 0; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 29px; }
 .button-whatsapp { color: white; background: var(--accent-whatsapp); }
 .button-whatsapp:hover { background: #12863f; }
@@ -17,7 +16,7 @@
 .copy-feedback { display: block; min-height: 13px; margin-top: 5px; color: #777; font: 7px var(--font-mono); }
 
 .site-footer { padding-top: 89px; }
-.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 43px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 43px; }
 .footer-wordmark { display: inline-block; font: 32px/.95 var(--font-display); letter-spacing: -.08em; }
 .footer-wordmark span { color: var(--accent-gold); }
 .footer-brand p { max-width: 220px; margin: 14px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 1.65; }
@@ -35,10 +34,8 @@
   .footer-brand { grid-row: span 2; }
 }
 @media (max-width: 560px) {
-  .contact-section { padding-top: 78px; }
-  .contact-panel { padding: 27px 20px; border-radius: 22px; }
+  .contact-panel { padding: 32px 22px; border-radius: 24px; }
   .contact-copy { margin-top: 25px; }
-  .contact-copy .section-title { font-size: clamp(35px, 10vw, 46px); }
   .contact-actions { align-items: stretch; flex-direction: column; }
   .contact-actions .button { width: 100%; }
   .contact-channels { gap: 8px; }

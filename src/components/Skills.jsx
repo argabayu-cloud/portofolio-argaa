@@ -11,7 +11,7 @@ export default function Skills() {
   )
 
   return (
-    <section className="content-section skills-section page-wrap" id="keahlian" aria-labelledby="skills-title">
+    <section className="content-section skills-section portfolio-shell" id="keahlian" aria-labelledby="skills-title">
       <p className="section-eyebrow"><span>02</span> — KEAHLIAN</p>
       <div className="section-heading-row">
         <h2 className="section-title" id="skills-title">Alat &amp; Teknologi.</h2>

@@ -1,34 +1,37 @@
 :root {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   color: #141414;
-  background: #f1f1f1;
+  background: #f7f7f7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
-  --bg-page: #f1f1f1;
+  --bg-page: #f7f7f7;
   --bg-surface: #ffffff;
-  --bg-subtle: #e8e8e8;
+  --bg-subtle: #ededed;
   --text-primary: #141414;
   --text-secondary: #555555;
-  --accent-gold: #c9963b;
+  --accent-gold: #d49822;
   --accent-whatsapp: #16a34a;
-  --border-hairline: #dfdfdf;
+  --border-hairline: #e2e2e2;
+  --font-sans: 'Space Grotesk', sans-serif;
   --font-display: 'Archivo Black', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
+  --font-body: var(--font-sans);
   --font-mono: 'JetBrains Mono', monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: auto; scroll-padding-top: 92px; }
-body { min-width: 320px; margin: 0; background: var(--bg-page); }
+html { scroll-behavior: auto; scroll-padding-top: 0; }
+body { min-width: 320px; margin: 0; background: var(--bg-page); color: var(--text-secondary); font-size: .96rem; line-height: 1.65; }
 body.modal-open { overflow: hidden; }
 button, a { color: inherit; font: inherit; }
 button { cursor: pointer; }
 a { text-decoration: none; }
 img, canvas, svg { display: block; }
+h1, h2, h3, h4 { color: var(--text-primary); }
+p { color: var(--text-secondary); font-size: .96rem; line-height: 1.65; }
 ::selection { color: var(--text-primary); background: #e4c990; }
 :focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; }
 

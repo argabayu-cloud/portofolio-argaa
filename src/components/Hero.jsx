@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { heroSummary } from '../data/portfolioData'
 
 export default function Hero() {
   const portraitRef = useRef(null)
@@ -40,19 +41,18 @@ export default function Hero() {
   return (
     <section className="hero-section" id="beranda" aria-labelledby="hero-title">
       <span className="hero-watermark" aria-hidden="true">PORTFOLIO</span>
-      <div className="hero-grid page-wrap">
+      <div className="hero-grid hero-container portfolio-shell">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-line" />ARGA BAYU RAMADHAN</p>
+          <p className="eyebrow">ARGA BAYU RAMADHAN</p>
           <h1 id="hero-title">Welcome to my <span>portfolio.</span></h1>
-          <p className="hero-summary">Saya membangun produk web, sistem basis data, dan solusi digital yang berangkat dari kebutuhan nyata. Fokus pada struktur yang rapi, antarmuka yang jelas, dan implementasi yang mudah dikembangkan.</p>
+          <p className="hero-summary">{heroSummary}</p>
           <div className="hero-actions">
             <a className="button button-dark" href="#karya">Lihat karya saya <ArrowDown size={15} strokeWidth={1.75} /></a>
             <a className="button button-light" href="#kontak">Hubungi sekarang <ArrowUpRight size={15} strokeWidth={1.75} /></a>
           </div>
-          <div className="hero-index"><span>01 / 07</span><span>WEB · DATA · SYSTEMS</span></div>
         </div>
         <div className="hero-portrait">
-          <div className="portrait-frame">
+          <div className="hero-photo-card">
             <div
               ref={portraitRef}
               className="portrait-interaction"
@@ -95,9 +95,9 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="hero-meta page-wrap">
-        <span><MapPin size={15} strokeWidth={1.75} /> Bandar Lampung, Indonesia</span>
-        <span>EKSPLORASI TEKNOLOGI MODERN <span className="meta-rule" /></span>
+      <div className="hero-bottom-bar portfolio-shell">
+        <span>Bandar Lampung, Indonesia</span>
+        <span>EKSPLORASI TEKNOLOGI MODERN</span>
       </div>
     </section>
   )
