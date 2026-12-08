@@ -1,20 +1,30 @@
 :root {
   font-family: var(--font-sans);
-  color: #141414;
-  background: #f7f7f7;
+  color: #141413;
+  background: #fbfaf7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
-  --bg-page: #f7f7f7;
+  --bg-page: #fbfaf7;
   --bg-surface: #ffffff;
-  --bg-subtle: #ededed;
-  --text-primary: #141414;
-  --text-secondary: #555555;
-  --accent-gold: #d49822;
+  --bg-subtle: #f4f0e8;
+  --bg-muted: #eae5dc;
+  --text-primary: #141413;
+  --text-secondary: #57534e;
+  --text-faint: #847e77;
+  --accent-gold: #c59b27;
+  --accent-gold-dark: #9a7516;
+  --accent-gold-soft: #fef8e7;
+  --accent-teal: #0d7a82;
   --accent-whatsapp: #16a34a;
-  --border-hairline: #e2e2e2;
+  --border-hairline: rgba(20, 20, 19, .08);
+  --border-strong: rgba(20, 20, 19, .15);
+  --border-gold: rgba(197, 155, 39, .35);
+  --shadow-card: 0 10px 30px -10px rgba(20, 20, 19, .05), 0 2px 6px -1px rgba(20, 20, 19, .02);
+  --shadow-card-hover: 0 24px 50px -12px rgba(20, 20, 19, .09), 0 8px 16px -4px rgba(20, 20, 19, .03);
+  --shadow-gold: 0 12px 28px -8px rgba(197, 155, 39, .2);
   --font-sans: 'Space Grotesk', sans-serif;
   --font-display: 'Archivo Black', sans-serif;
   --font-body: var(--font-sans);
@@ -24,15 +34,15 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; scroll-padding-top: 0; }
-body { min-width: 320px; margin: 0; background: var(--bg-page); color: var(--text-secondary); font-size: .96rem; line-height: 1.65; }
-body.modal-open { overflow: hidden; }
+body { min-width: 320px; margin: 0; background: var(--bg-page); color: var(--text-primary); font-size: .96rem; line-height: 1.65; overflow-x: clip; }
+body.modal-open, body.menu-open { overflow: hidden; }
 button, a { color: inherit; font: inherit; }
 button { cursor: pointer; }
 a { text-decoration: none; }
 img, canvas, svg { display: block; }
 h1, h2, h3, h4 { color: var(--text-primary); }
 p { color: var(--text-secondary); font-size: .96rem; line-height: 1.65; }
-::selection { color: var(--text-primary); background: #e4c990; }
+::selection { color: #fff; background: var(--text-primary); }
 :focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {

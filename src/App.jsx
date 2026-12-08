@@ -19,6 +19,7 @@ import './styles/contact-footer.css'
 
 export default function App() {
   const lenisRef = useRef(null)
+  const scrollProgressRef = useRef(null)
 
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.05, smoothWheel: true })
@@ -40,10 +41,22 @@ export default function App() {
       lenis.scrollTo(target, { offset: -88, duration: 1.1 })
       window.history.replaceState(null, '', anchor.getAttribute('href'))
     }
+    const updateScrollProgress = () => {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight
+      const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0
+      const boundedProgress = Math.max(0, Math.min(progress, 1))
+      scrollProgressRef.current?.style.setProperty('transform', `scaleX(${boundedProgress})`)
+    }
+
     document.addEventListener('click', handleAnchorClick)
+    window.addEventListener('scroll', updateScrollProgress, { passive: true })
+    window.addEventListener('resize', updateScrollProgress)
+    updateScrollProgress()
 
     return () => {
       document.removeEventListener('click', handleAnchorClick)
+      window.removeEventListener('scroll', updateScrollProgress)
+      window.removeEventListener('resize', updateScrollProgress)
       window.cancelAnimationFrame(frameId)
       lenisRef.current = null
       lenis.destroy()
@@ -60,6 +73,9 @@ export default function App() {
   return (
     <>
       <Preloader />
+      <div className="scroll-progress" aria-hidden="true">
+        <span ref={scrollProgressRef} className="scroll-progress__bar" />
+      </div>
       <Navbar onNavigate={handleNavigate} />
       <main>
         <Hero />

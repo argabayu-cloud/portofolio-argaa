@@ -95,9 +95,11 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="hero-bottom-bar portfolio-shell">
-        <span>Bandar Lampung, Indonesia</span>
-        <span>EKSPLORASI TEKNOLOGI MODERN</span>
+      <div className="hero-bottom-bar">
+        <div className="hero-bottom-inner">
+          <span>Bandar Lampung, Indonesia</span>
+          <span>EKSPLORASI TEKNOLOGI MODERN</span>
+        </div>
       </div>
     </section>
   )

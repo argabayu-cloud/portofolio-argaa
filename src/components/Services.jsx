@@ -16,10 +16,10 @@ export default function Services() {
             <h3>{service.title}</h3>
             <p>{service.description}</p>
             <ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
+            <a className="service-cta" href="#kontak">Diskusikan projek ini <ArrowUpRight size={17} strokeWidth={1.75} /></a>
           </article>
         ))}
       </div>
-      <a className="service-cta" href="#kontak">Diskusikan projek ini <ArrowUpRight size={17} strokeWidth={1.75} /></a>
     </section>
   )
 }

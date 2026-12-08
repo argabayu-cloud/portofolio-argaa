@@ -27,19 +27,19 @@ export default function Contact() {
           <a className="button button-dark" href={`mailto:${contact.email}`}>Kirim email langsung <ArrowUpRight size={16} strokeWidth={1.75} /></a>
           <a className="button button-whatsapp" href={contact.whatsapp} target="_blank" rel="noreferrer">Chat lewat WhatsApp <ArrowUpRight size={16} strokeWidth={1.75} /></a>
         </div>
-      </div>
-      <div className="contact-channels">
-        {contact.channels.map((channel) => {
-          const Icon = icons[channel.type] || ArrowUpRight
-          const isEmail = channel.type === 'email'
-          return (
-            <article className="contact-channel" key={channel.label}>
-              <div className="channel-top"><span>{channel.label}</span>{isEmail ? <Icon size={17} strokeWidth={1.75} /> : <ArrowUpRight size={16} strokeWidth={1.75} />}</div>
-              {isEmail ? <button className="channel-value copy-button" type="button" onClick={copyEmail}>{copyState === 'Alamat tersalin' ? <Check size={14} strokeWidth={1.75} /> : <Copy size={14} strokeWidth={1.75} />}<span>{channel.value}</span></button> : <a className="channel-value" href={channel.href} target="_blank" rel="noreferrer"><Icon size={14} strokeWidth={1.75} /><span>{channel.value}</span></a>}
-              {isEmail && <span className="copy-feedback" aria-live="polite">{copyState}</span>}
-            </article>
-          )
-        })}
+        <div className="contact-channels">
+          {contact.channels.map((channel) => {
+            const Icon = icons[channel.type] || ArrowUpRight
+            const isEmail = channel.type === 'email'
+            return (
+              <article className="contact-channel" key={channel.label}>
+                <div className="channel-top"><span>{channel.label}</span>{isEmail ? <Icon size={17} strokeWidth={1.75} /> : <ArrowUpRight size={16} strokeWidth={1.75} />}</div>
+                {isEmail ? <button className="channel-value copy-button" type="button" onClick={copyEmail}>{copyState === 'Alamat tersalin' ? <Check size={14} strokeWidth={1.75} /> : <Copy size={14} strokeWidth={1.75} />}<span>{channel.value}</span></button> : <a className="channel-value" href={channel.href} target="_blank" rel="noreferrer"><Icon size={14} strokeWidth={1.75} /><span>{channel.value}</span></a>}
+                {isEmail && <span className="copy-feedback" aria-live="polite">{copyState}</span>}
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
