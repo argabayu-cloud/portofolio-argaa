@@ -1,82 +1,40 @@
-import { useEffect, useRef } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
 
-function drawArtwork(context, canvas, alternate = false) {
-  const width = canvas.width
-  const height = canvas.height
-  context.clearRect(0, 0, width, height)
-  context.fillStyle = alternate ? '#d9c8a9' : '#d8d8d4'
-  context.fillRect(0, 0, width, height)
-  context.fillStyle = alternate ? '#c9963b' : '#b5b6b1'
-  context.beginPath()
-  context.arc(width * 0.74, height * 0.2, width * 0.19, 0, Math.PI * 2)
-  context.fill()
-  context.fillStyle = alternate ? '#20221f' : '#777c78'
-  context.beginPath()
-  context.ellipse(width * 0.5, height * 0.92, width * 0.39, height * 0.42, 0, Math.PI, 0)
-  context.fill()
-  context.fillStyle = alternate ? '#c9a783' : '#c3a78e'
-  context.beginPath()
-  context.ellipse(width * 0.5, height * 0.47, width * 0.19, height * 0.23, 0, 0, Math.PI * 2)
-  context.fill()
-  context.fillStyle = '#242623'
-  context.beginPath()
-  context.ellipse(width * 0.5, height * 0.39, width * 0.2, height * 0.16, 0, Math.PI, 0)
-  context.fill()
-  context.fillRect(width * 0.31, height * 0.39, width * 0.38, height * 0.055)
-  context.fillStyle = alternate ? '#e4dfd4' : '#303330'
-  context.fillRect(width * 0.08, height * 0.77, width * 0.18, height * 0.015)
-  context.font = `600 ${Math.max(11, width * 0.035)}px monospace`
-  context.fillText(alternate ? 'FIELD NOTES / 02' : 'ARGA / STUDY 01', width * 0.08, height * 0.83)
-  context.fillStyle = 'rgba(255,255,255,.18)'
-  for (let x = 0; x < width; x += 16) context.fillRect(x, 0, 1, height)
-}
-
 export default function Hero() {
-  const canvasRef = useRef(null)
-  const drawingRef = useRef(false)
+  const portraitRef = useRef(null)
+  const [imageErrors, setImageErrors] = useState({ profile: false, reveal: false })
 
-  useEffect(() => {
-    const canvas = canvasRef.current
-    const context = canvas.getContext('2d')
-    const render = () => {
-      const bounds = canvas.getBoundingClientRect()
-      const ratio = window.devicePixelRatio || 1
-      canvas.width = bounds.width * ratio
-      canvas.height = bounds.height * ratio
-      context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      drawArtwork(context, { width: bounds.width, height: bounds.height })
-      context.globalCompositeOperation = 'source-over'
-      context.fillStyle = 'rgba(20, 20, 20, .78)'
-      context.fillRect(0, 0, bounds.width, bounds.height)
-      context.fillStyle = '#c9963b'
-      context.fillRect(bounds.width * 0.08, bounds.height * 0.1, bounds.width * 0.24, 3)
-      context.fillStyle = '#f1f1f1'
-      context.font = `600 ${Math.max(12, bounds.width * 0.045)}px monospace`
-      context.fillText('SCRATCH TO REVEAL', bounds.width * 0.08, bounds.height * 0.17)
-    }
-    render()
-    const observer = new ResizeObserver(render)
-    observer.observe(canvas)
-    return () => observer.disconnect()
-  }, [])
+  const updateSpotlightPosition = (event) => {
+    const portrait = portraitRef.current
+    if (!portrait) return
+    const bounds = portrait.getBoundingClientRect()
+    const x = Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100))
+    const y = Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100))
+    portrait.style.setProperty('--x', `${x}%`)
+    portrait.style.setProperty('--y', `${y}%`)
+  }
 
-  const scratch = (event) => {
-    const canvas = canvasRef.current
-    const context = canvas.getContext('2d')
-    const bounds = canvas.getBoundingClientRect()
-    const ratio = window.devicePixelRatio || 1
-    const x = (event.clientX - bounds.left) * ratio
-    const y = (event.clientY - bounds.top) * ratio
-    if (event.type === 'pointerdown') {
-      drawingRef.current = true
-      canvas.setPointerCapture(event.pointerId)
-    }
-    if (!drawingRef.current) return
-    context.globalCompositeOperation = 'destination-out'
-    context.beginPath()
-    context.arc(x, y, 34 * ratio, 0, Math.PI * 2)
-    context.fill()
+  const revealAtPointer = (event) => {
+    updateSpotlightPosition(event)
+    const portrait = portraitRef.current
+    portrait?.classList.remove('is-pointer-moving')
+    portrait?.classList.add('is-revealing')
+  }
+
+  const moveSpotlight = (event) => {
+    updateSpotlightPosition(event)
+    portraitRef.current?.classList.add('is-revealing', 'is-pointer-moving')
+  }
+
+  const hideSpotlight = () => {
+    const portrait = portraitRef.current
+    portrait?.classList.remove('is-pointer-moving')
+    portrait?.classList.remove('is-revealing')
+  }
+
+  const handleTouchEnd = (event) => {
+    if (event.pointerType === 'touch') hideSpotlight()
   }
 
   return (
@@ -95,11 +53,45 @@ export default function Hero() {
         </div>
         <div className="hero-portrait">
           <div className="portrait-frame">
-            <div className="portrait-canvas-wrap">
-              <canvas ref={canvasRef} aria-label="Bidik dan geser untuk menghapus lapisan gambar" onPointerDown={scratch} onPointerMove={scratch} onPointerUp={() => { drawingRef.current = false }} onPointerCancel={() => { drawingRef.current = false }} />
-              <span className="portrait-index">BR / 2026</span>
+            <div
+              ref={portraitRef}
+              className="portrait-interaction"
+              onPointerEnter={revealAtPointer}
+              onPointerMove={moveSpotlight}
+              onPointerLeave={hideSpotlight}
+              onPointerDown={revealAtPointer}
+              onPointerUp={handleTouchEnd}
+              onPointerCancel={hideSpotlight}
+              aria-label="Foto profil interaktif"
+            >
+              {imageErrors.profile ? (
+                <div className="portrait-fallback portrait-fallback-base" role="img" aria-label="Ilustrasi profil Arga">
+                  <span>AR</span><small>ARGA BAYU RAMADHAN</small>
+                </div>
+              ) : (
+                <img
+                  className="portrait-image"
+                  src="/profile.jpeg"
+                  alt="Potret Arga Bayu Ramadhan"
+                  onError={() => setImageErrors((errors) => ({ ...errors, profile: true }))}
+                />
+              )}
+              <div className="portrait-reveal">
+                {imageErrors.reveal ? (
+                  <div className="portrait-fallback portrait-fallback-reveal" role="img" aria-label="Ilustrasi alternatif">
+                    <span>AR</span><small>ALTERNATE VIEW</small>
+                  </div>
+                ) : (
+                  <img
+                    className="portrait-image"
+                    src="/spiderman.jpg"
+                    alt="Gambar alternatif Spider-Man"
+                    onError={() => setImageErrors((errors) => ({ ...errors, reveal: true }))}
+                  />
+                )}
+              </div>
             </div>
-            <div className="portrait-caption"><span className="scratch-dot" /> Scratch foto <span>GESER UNTUK MEMBUKA</span></div>
+            <div className="portrait-caption"><span>Sentuh foto</span></div>
           </div>
         </div>
       </div>

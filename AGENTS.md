@@ -36,11 +36,11 @@ Act as a Principal Frontend Engineer and Interactive UI/UX Specialist. Build an 
      - Center: Horizontal navigation links (`Tentang`, `Keahlian`, `Karya Pilihan`, `Pengalaman`, `Layanan`, `Bahasa`) with an active gold underline/dot indicator driven by `IntersectionObserver` scroll-spy, plus a responsive mobile drawer menu below `960px`.
      - Right: Compact black pill CTA `Hubungi ↗`.
 
-3. **Hero Section with Interactive "Scratch Foto" Canvas (`src/components/Hero.jsx`)**
+3. **Hero Section with Interactive Circular Spotlight Photo Reveal (`src/components/Hero.jsx`)**
    - Subtle giant background watermark text (`PORTFOLIO`) in ultra-light gray behind the layout.
    - Asymmetric 2-column split (`1.25fr 0.75fr`):
      - **Left:** Monospace eyebrow (`ARGA BAYU RAMADHAN`), bold `Archivo Black` headline (`Welcome to my` in black + `portfolio.` in `--accent-gold`), concise 2-sentence summary of web, database, and system development, and two pill buttons (`LIHAT KARYA SAYA ↓` solid black, `HUBUNGI SEKARANG ↗` white with hairline border).
-     - **Right (Signature Interactive Feature):** Framed white portrait card (`padding: 14px`, `border-radius: 28px`, subtle shadow) containing an interactive HTML5 `<canvas>` scratch-off layer over `/profile.jpg` (`aspect-ratio: 4/5`) that reveals a hidden alternate image (`/profile-alt.jpg` or stylized graphic fallback) when the user drags/scratches across it with mouse or touch, accompanied by a small pill caption `Scratch foto` below the frame.
+     - **Right (Signature Interactive Feature):** Framed white portrait card (`padding: 14px`, `border-radius: 28px`, subtle shadow) with `/profile.jpeg` as its base image (`object-fit: cover`, `object-position: center 20%`, `aspect-ratio: 4/5`) and `/spiderman.jpg` as a reveal layer above it. Use CSS `clip-path: circle()` to reveal a 115px spotlight centered on the current pointer position. Update `--x` and `--y` on pointer movement without position lag; smoothly open and close the circle with `0.28s cubic-bezier(0.16, 1, 0.3, 1)`. Support pointer and touch input, provide clean fallbacks if either image fails, and show only a rounded `Sentuh foto` pill below the frame.
    - Bottom hero metadata strip: location (`Bandar Lampung, Indonesia`) on the left, `EKSPLORASI TEKNOLOGI MODERN` on the right.
 
 4. **Section `01 — TENTANG SAYA` (`src/components/About.jsx`)**

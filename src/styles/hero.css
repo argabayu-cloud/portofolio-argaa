@@ -10,12 +10,20 @@
 .hero-portrait { display: flex; justify-content: flex-end; }
 .portrait-frame { width: min(100%, 356px); padding: 13px; border: 1px solid rgba(223,223,223,.8); border-radius: 28px; background: var(--bg-surface); box-shadow: 0 14px 40px rgba(20,20,20,.055); transform: rotate(1.5deg); transition: transform .5s var(--ease-out); }
 .portrait-frame:hover { transform: rotate(0) translateY(-2px); }
-.portrait-canvas-wrap { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; background: #d8d8d4; }
-.portrait-canvas-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
-.portrait-index { position: absolute; right: 12px; bottom: 11px; color: rgba(255,255,255,.82); font: 8px var(--font-mono); pointer-events: none; }
-.portrait-caption { display: flex; align-items: center; gap: 8px; padding: 12px 3px 1px; color: var(--text-primary); font-size: 11px; font-weight: 600; }
-.portrait-caption > span:last-child { margin-left: auto; color: #888; font: 7px var(--font-mono); letter-spacing: .04em; }
-.scratch-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-gold); }
+.portrait-interaction { --x: 50%; --y: 50%; position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; background: #dedbd4; cursor: crosshair; touch-action: pan-y; }
+.portrait-image, .portrait-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.portrait-reveal { position: absolute; inset: 0; clip-path: circle(0px at var(--x, 50%) var(--y, 50%)); transition: clip-path 0.28s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; }
+.portrait-interaction.is-revealing .portrait-reveal { clip-path: circle(115px at var(--x, 50%) var(--y, 50%)); }
+.portrait-interaction.is-pointer-moving .portrait-reveal { transition: none; }
+.portrait-fallback { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; color: #292a27; background: #dedbd4; }
+.portrait-fallback::before { position: absolute; top: 17%; right: 12%; width: 42%; aspect-ratio: 1; border: 1px solid rgba(20,20,20,.18); border-radius: 50%; content: ''; }
+.portrait-fallback > span { position: relative; font: 400 clamp(58px, 8vw, 94px)/1 var(--font-display); letter-spacing: -.09em; }
+.portrait-fallback > small { position: relative; font: 8px var(--font-mono); letter-spacing: .1em; }
+.portrait-fallback-reveal { color: #f1f1f1; background: #343531; }
+.portrait-fallback-reveal::before { border-color: rgba(201,150,59,.55); }
+.portrait-fallback-reveal > span { color: var(--accent-gold); }
+.portrait-caption { display: flex; align-items: center; justify-content: center; padding: 12px 0 0; }
+.portrait-caption > span { padding: 8px 14px; border-radius: 999px; color: var(--text-primary); background: #f1f1f1; font-size: 11px; line-height: 1; }
 .hero-meta { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding-top: 23px; border-top: 1px solid var(--border-hairline); color: var(--text-secondary); font: 9px var(--font-mono); letter-spacing: .06em; }
 .hero-meta > span { display: flex; align-items: center; gap: 8px; }
 .hero-meta svg { color: var(--accent-gold); }
