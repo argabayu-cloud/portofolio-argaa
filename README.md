@@ -1,16 +1,46 @@
-# React + Vite
+# 🌐 Personal Portfolio — Arga Bayu Ramadhan
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi web portofolio interaktif yang menampilkan profil profesional, kurasi proyek pengembangan web, keahlian teknis, lini masa perjalanan akademik, serta layanan yang ditawarkan.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** *(Isi URL deploy di sini setelah online)*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Fitur Utama
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Struktur Halaman Modular:** Terbagi rapi ke dalam bagian *Hero*, *About*, *Projects*, *Skills*, *Timeline*, *Services*, *Languages*, dan *Contact* untuk navigasi yang intuitif.
+- **Interactive Spotlight Hover Reveal:** Efek sorotan melingkar (*circular clip-path spotlight*) interaktif pada foto profil saat kursor diarahkan.
+- **Project Showcase:** Daftar karya pilihan yang dilengkapi ringkasan fungsi, *tech stack*, serta tautan langsung menuju kode sumber dan aplikasi aktif.
+- **Responsive & Fast Performance:** Dibangun dengan arsitektur ringan agar tampil optimal di perangkat desktop maupun mobile.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tech Stack
+
+- **Framework & Build Tool:** React, Vite
+- **Styling:** Tailwind CSS, Custom CSS
+
+---
+
+## 🚀 Instalasi & Menjalankan Secara Lokal
+
+1. **Clone repositori ini:**
+   ```bash
+   git clone [https://github.com/argabayu-cloud/portofolio-argaa.git](https://github.com/argabayu-cloud/portofolio-argaa.git)
+   cd portofolio-argaa
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Jalankan server development:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Build untuk produksi:**
+   ```bash
+   npm run build
+   ```
