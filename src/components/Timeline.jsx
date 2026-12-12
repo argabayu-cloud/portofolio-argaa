@@ -11,7 +11,7 @@ export default function Timeline() {
               <span className="eyebrow-line" aria-hidden="true" />
               <span>REKAM JEJAK &amp; PENGALAMAN</span>
             </p>
-            <h2 className="section-title" id="timeline-title">Proses &amp; <em>Pengalaman.</em></h2>
+            <h2 className="section-title" id="timeline-title">Perjalanan &amp; <em>Pengalaman.</em></h2>
           </div>
           <p>Catatan perjalanan proyek yang membentuk cara saya merancang arsitektur data dan mengembangkan produk web.</p>
         </div>

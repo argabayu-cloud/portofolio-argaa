@@ -28,7 +28,7 @@ export default function Services() {
                 ))}
               </ul>
               <a className="service-cta" href="#kontak">
-                <span>Diskusikan Projek Ini</span>
+                <span>Diskusikan Proyek Ini</span>
                 <ArrowRight size={16} strokeWidth={1.75} />
               </a>
             </article>

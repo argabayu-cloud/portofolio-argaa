@@ -6,13 +6,13 @@ const categories = ['Semua Teknologi', 'Frontend & UI', 'Backend & Data', 'Tools
 const skillIcons = {
   'React & Next.js': Code2,
   'JavaScript (ES6+) & TypeScript': Braces,
-  'HTML5 & Modern CSS': PanelsTopLeft,
+  'HTML5, Modern CSS & Tailwind': PanelsTopLeft,
   'Node.js & Express': Server,
   'Prisma ORM & Supabase': Database,
-  'MariaDB & PostgreSQL': TableProperties,
+  'PostgreSQL & MariaDB': TableProperties,
   'Git & GitHub': GitBranch,
-  'Linux (Fedora) & CLI': Terminal,
-  'DBeaver & System Design': Workflow,
+  'Linux (Fedora)': Terminal,
+  'Database Modeling & DBeaver': Workflow,
 }
 
 export default function Skills() {

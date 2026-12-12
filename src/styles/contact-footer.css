@@ -1,3 +1,4 @@
+.contact-section { border-bottom: 0; }
 .contact-panel {
   position: relative; padding: clamp(30px, 5vw, 60px); overflow: hidden;
   border: 1px solid var(--border-hairline); border-radius: 28px;

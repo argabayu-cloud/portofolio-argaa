@@ -10,41 +10,41 @@
   transform-style: preserve-3d;
 }
 .project-card {
-  position: absolute; top: 8px; width: 320px; height: 428px;
-  border-radius: 18px; transform-style: preserve-3d; backface-visibility: hidden;
-  transition: transform .72s cubic-bezier(0.2, 0.75, 0.2, 1), opacity .4s ease, filter .4s ease;
+  position: absolute; top: 8px; width: 332px; height: 432px;
+  border-radius: 22px; transform-style: preserve-3d; backface-visibility: hidden;
+  transition: transform .65s cubic-bezier(0.16, 1, 0.3, 1), opacity .45s ease, filter .45s ease;
 }
 .project-card-trigger {
   display: flex; width: 100%; height: 100%; flex-direction: column;
-  padding: 12px; overflow: hidden; border: 1px solid var(--border-hairline);
-  border-radius: 18px; background: var(--bg-surface); color: var(--text-primary);
-  text-align: left; box-shadow: 0 16px 36px rgba(20, 20, 19, .08);
+  padding: 14px; overflow: hidden; border: 1px solid var(--border-hairline);
+  border-radius: 22px; background: var(--bg-surface); color: var(--text-primary);
+  text-align: left; box-shadow: 0 16px 36px rgba(20, 20, 19, .07);
   transition: border-color .35s ease, box-shadow .35s ease;
 }
 .project-card.position-center {
-  z-index: 3; width: 380px; height: 444px; top: 0;
+  z-index: 3; width: 388px; height: 448px; top: 0;
   transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); opacity: 1;
 }
 .project-card.position-center .project-card-trigger {
   border-color: var(--border-gold);
-  box-shadow: 0 22px 48px rgba(197, 155, 39, .15), 0 8px 20px rgba(20, 20, 19, .05);
+  box-shadow: 0 22px 48px rgba(197, 155, 39, .14), 0 8px 22px rgba(20, 20, 19, .05);
 }
 .project-card.position-left {
   z-index: 2;
-  transform: translate3d(-112%, 8px, -110px) rotateY(28deg) scale(.92);
-  filter: brightness(.9) grayscale(.16); opacity: .76;
+  transform: translate3d(-110%, 8px, -110px) rotateY(24deg) scale(.86);
+  filter: brightness(.92) saturate(.75); opacity: .72;
 }
 .project-card.position-right {
   z-index: 2;
-  transform: translate3d(112%, 8px, -110px) rotateY(-28deg) scale(.92);
-  filter: brightness(.9) grayscale(.16); opacity: .76;
+  transform: translate3d(110%, 8px, -110px) rotateY(-24deg) scale(.86);
+  filter: brightness(.92) saturate(.75); opacity: .72;
 }
 .project-card.position-left:hover,
-.project-card.position-right:hover { opacity: .92; filter: brightness(.96) grayscale(.05); }
+.project-card.position-right:hover { opacity: .88; filter: brightness(.97) saturate(.9); }
 
 .project-visual {
   position: relative; width: 100%; aspect-ratio: 16 / 10; flex: 0 0 auto;
-  overflow: hidden; border-radius: 12px; background: var(--bg-muted);
+  overflow: hidden; border-radius: 14px; background: var(--bg-muted);
 }
 .project-visual--modal { aspect-ratio: 16 / 9; border-radius: 14px; }
 .visual-window {
@@ -293,17 +293,17 @@
 .modal-link-button:hover { color: var(--accent-gold-dark); }
 
 @media (max-width: 900px) {
-  .project-card { width: 290px; height: 420px; }
-  .project-card.position-center { width: min(360px, calc(100vw - 56px)); height: 438px; }
-  .project-card.position-left { transform: translate3d(-102%, 8px, -110px) rotateY(25deg) scale(.9); }
-  .project-card.position-right { transform: translate3d(102%, 8px, -110px) rotateY(-25deg) scale(.9); }
+  .project-card { width: 296px; height: 422px; }
+  .project-card.position-center { width: min(368px, calc(100vw - 56px)); height: 440px; }
+  .project-card.position-left { transform: translate3d(-100%, 8px, -110px) rotateY(24deg) scale(.86); }
+  .project-card.position-right { transform: translate3d(100%, 8px, -110px) rotateY(-24deg) scale(.86); }
 }
 @media (max-width: 600px) {
-  .project-stage { min-height: 448px; }
-  .project-card { width: min(280px, calc(100vw - 88px)); height: 416px; }
-  .project-card.position-center { width: min(350px, calc(100vw - 40px)); height: 432px; }
-  .project-card.position-left { transform: translate3d(-84%, 10px, -120px) rotateY(22deg) scale(.88); }
-  .project-card.position-right { transform: translate3d(84%, 10px, -120px) rotateY(-22deg) scale(.88); }
+  .project-stage { min-height: 452px; }
+  .project-card { width: min(286px, calc(100vw - 88px)); height: 418px; }
+  .project-card.position-center { width: min(354px, calc(100vw - 40px)); height: 436px; }
+  .project-card.position-left { transform: translate3d(-84%, 10px, -120px) rotateY(22deg) scale(.86); }
+  .project-card.position-right { transform: translate3d(84%, 10px, -120px) rotateY(-22deg) scale(.86); }
   .carousel-controls { flex-direction: column; gap: 12px; }
   .modal-backdrop { padding: 14px; }
   .project-modal { padding: 24px 18px 22px; border-radius: 20px; }

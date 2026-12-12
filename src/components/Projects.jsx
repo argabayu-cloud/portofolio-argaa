@@ -167,16 +167,31 @@ function ProjectModal({ project, onClose }) {
 export default function Projects() {
   const [active, setActive] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
+  const [isHovered, setIsHovered] = useState(false)
+  const [isDragging, setIsDragging] = useState(false)
+  const [resetTick, setResetTick] = useState(0)
   const dragStartRef = useRef(null)
   const didDragRef = useRef(false)
 
+  useEffect(() => {
+    if (isHovered || isDragging || selectedProject !== null) return undefined
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % projects.length)
+    }, 3000)
+    return () => window.clearInterval(timer)
+  }, [isHovered, isDragging, selectedProject, resetTick])
+
+  const resetTimer = () => setResetTick((tick) => tick + 1)
+
   const move = (direction) => {
     setActive((current) => (current + direction + projects.length) % projects.length)
+    resetTimer()
   }
 
   const handlePointerDown = (event) => {
     dragStartRef.current = event.clientX
     didDragRef.current = false
+    setIsDragging(true)
   }
 
   const handlePointerMove = (event) => {
@@ -186,14 +201,24 @@ export default function Projects() {
     }
   }
 
-  const handlePointerUp = (event) => {
+  const finishDrag = (event) => {
     if (dragStartRef.current === null) return
     const distance = event.clientX - dragStartRef.current
     if (Math.abs(distance) > 45) {
       didDragRef.current = true
-      move(distance < 0 ? 1 : -1)
+      setActive((current) => (current + (distance < 0 ? 1 : -1) + projects.length) % projects.length)
     }
     dragStartRef.current = null
+    setIsDragging(false)
+    resetTimer()
+  }
+
+  const cancelDrag = () => {
+    if (dragStartRef.current === null && !isDragging) return
+    dragStartRef.current = null
+    didDragRef.current = false
+    setIsDragging(false)
+    resetTimer()
   }
 
   const handleCardAction = (project, index, isCenter) => {
@@ -205,6 +230,7 @@ export default function Projects() {
       setSelectedProject(project)
     } else {
       setActive(index)
+      resetTimer()
     }
   }
 
@@ -226,15 +252,17 @@ export default function Projects() {
 
       <div
         className="project-carousel"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={() => {
-          dragStartRef.current = null
-          didDragRef.current = false
-        }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
-        <div className="project-stage">
+        <div
+          className="project-stage"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={cancelDrag}
+          onPointerLeave={cancelDrag}
+        >
           {projects.map((project, index) => {
             const offset = (index - active + projects.length) % projects.length
             const position = offset === 0 ? 'center' : offset === 1 ? 'right' : 'left'
@@ -280,7 +308,7 @@ export default function Projects() {
             </button>
           </div>
           <span className="carousel-instruction">
-            <MoveHorizontal size={14} strokeWidth={1.75} /> GESER ATAU KLIK KARTU UNTUK EXPLORE
+            <MoveHorizontal size={14} strokeWidth={1.75} /> GESER ATAU GUNAKAN PANAH UNTUK EXPLORE
           </span>
         </div>
       </div>

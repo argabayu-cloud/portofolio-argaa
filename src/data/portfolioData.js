@@ -4,21 +4,20 @@ export const navigation = [
   { label: 'Karya Pilihan', href: '#karya' },
   { label: 'Pengalaman', href: '#pengalaman' },
   { label: 'Layanan', href: '#layanan' },
-  { label: 'Bahasa', href: '#bahasa' },
 ]
 
 export const heroSummary = 'Membangun produk web modern, sistem basis data, dan solusi digital yang terstruktur, responsif, serta nyaman digunakan.'
 
 export const skills = [
-  { title: 'React & Next.js', category: 'Frontend & UI', level: 'Tingkat Lanjut', description: 'Membangun antarmuka modular dan aplikasi web dengan alur data yang terstruktur.' },
-  { title: 'JavaScript (ES6+) & TypeScript', category: 'Frontend & UI', level: 'Mahir', description: 'Mengembangkan fitur interaktif dengan kode yang jelas dan mudah dirawat.' },
-  { title: 'HTML5 & Modern CSS', category: 'Frontend & UI', level: 'Tingkat Lanjut', description: 'Menerapkan markup semantik dan layout responsif tanpa framework CSS.' },
-  { title: 'Node.js & Express', category: 'Backend & Data', level: 'Mahir', description: 'Menyusun layanan backend dan endpoint untuk kebutuhan aplikasi web.' },
-  { title: 'Prisma ORM & Supabase', category: 'Backend & Data', level: 'Mahir', description: 'Mengelola model data, akses basis data, dan layanan backend terintegrasi.' },
-  { title: 'MariaDB & PostgreSQL', category: 'Backend & Data', level: 'Tingkat Lanjut', description: 'Merancang skema relasional dan menulis query untuk data aplikasi.' },
-  { title: 'Git & GitHub', category: 'Tools & Environment', level: 'Tingkat Lanjut', description: 'Menjaga riwayat perubahan dan kolaborasi kode dengan alur Git.' },
-  { title: 'Linux (Fedora) & CLI', category: 'Tools & Environment', level: 'Mahir', description: 'Menggunakan terminal dan lingkungan Linux untuk alur kerja pengembangan.' },
-  { title: 'DBeaver & System Design', category: 'Tools & Environment', level: 'Mahir', description: 'Memetakan relasi data dan kebutuhan sistem sebelum implementasi.' },
+  { title: 'React & Next.js', category: 'Frontend & UI', level: 'Stack Utama', description: 'Membangun antarmuka modular dan aplikasi web dengan alur data yang terstruktur.' },
+  { title: 'JavaScript (ES6+) & TypeScript', category: 'Frontend & UI', level: 'Stack Utama', description: 'Mengembangkan fitur interaktif dengan kode yang rapi, terukur, dan mudah dirawat.' },
+  { title: 'HTML5, Modern CSS & Tailwind', category: 'Frontend & UI', level: 'Stack Utama', description: 'Menerapkan markup semantik dan layout responsif dengan CSS murni maupun utility-first.' },
+  { title: 'Node.js & Express', category: 'Backend & Data', level: 'Digunakan di Proyek', description: 'Menyusun layanan backend, REST API, dan logika server untuk kebutuhan aplikasi web.' },
+  { title: 'Prisma ORM & Supabase', category: 'Backend & Data', level: 'Stack Utama', description: 'Mengelola skema data, autentikasi, serta integrasi basis data dan penyimpanan aplikasi.' },
+  { title: 'PostgreSQL & MariaDB', category: 'Backend & Data', level: 'Digunakan di Proyek', description: 'Merancang skema relasional ternormalisasi dan menulis query untuk pengolahan data aplikasi.' },
+  { title: 'Git & GitHub', category: 'Tools & Environment', level: 'Alur Kerja Harian', description: 'Menjaga riwayat perubahan kode, branching, dan kolaborasi proyek dengan alur Git.' },
+  { title: 'Linux (Fedora)', category: 'Tools & Environment', level: 'Daily Driver', description: 'Menggunakan Fedora Linux sebagai sistem operasi utama untuk lingkungan pengembangan sehari-hari.' },
+  { title: 'Database Modeling & DBeaver', category: 'Tools & Environment', level: 'Digunakan di Proyek', description: 'Memetakan ERD, relasi antar tabel, dan manajemen basis data sebelum implementasi.' },
 ]
 
 export const projects = [
@@ -85,33 +84,42 @@ export const projects = [
 export const experience = [
   {
     number: '01',
-    title: 'Pengembangan Sistem Pemesanan dan POS',
-    organization: 'Proyek Mandiri · Kopi Ceban',
-    period: '2026',
-    category: 'PROYEK PRODUK',
-    summary: 'Merancang alur pemesanan mandiri kedai kopi dari QR meja hingga pencatatan transaksi kasir.',
-    highlights: ['Memetakan kebutuhan pelanggan dan operasional kasir', 'Menyusun alur order, pembayaran, dan rekap penjualan'],
-    stack: ['Next.js', 'Prisma', 'Supabase'],
+    title: 'Web Developer Intern',
+    organization: 'CV. NEWUS TEKNOLOGI',
+    period: 'MAR – JUN 2026',
+    category: 'MAGANG',
+    summary: 'Menyelesaikan program magang dengan proyek utama Perancangan dan Pengembangan Website PPDB SMP Terpadu.',
+    highlights: [
+      'Berkontribusi dalam pengembangan antarmuka (frontend) serta layanan API dan basis data (backend)',
+      'Menangani proses deployment aplikasi web agar dapat diakses secara online',
+    ],
+    stack: ['Next.js', 'Express.js', 'PostgreSQL', 'Prisma', 'Vercel'],
   },
   {
     number: '02',
-    title: 'Antarmuka Profil Usaha Perikanan',
-    organization: 'Proyek Mandiri · Patin Farm',
-    period: '2025',
-    category: 'WEB DEVELOPMENT',
-    summary: 'Menyusun prototype profil digital untuk memperkenalkan usaha budidaya dan distribusi hasil panen.',
-    highlights: ['Menerapkan struktur informasi yang mudah dipindai', 'Membangun tampilan adaptif dengan CSS semantik'],
-    stack: ['React', 'Vite', 'CSS'],
+    title: 'Anggota Badan Kehormatan',
+    organization: 'SENAT MAHASISWA FTIK · UTI',
+    period: '2025 – 2026',
+    category: 'ORGANISASI',
+    summary: 'Berperan dalam menjaga etika, tata tertib, dan integritas organisasi kemahasiswaan di lingkungan Fakultas Teknik dan Ilmu Komputer.',
+    highlights: [
+      'Menjalankan fungsi pengawasan disiplin dan kepatuhan kode etik pengurus organisasi',
+      'Berkoordinasi dengan jajaran pengurus dalam penyelesaian isu serta evaluasi internal',
+    ],
+    stack: ['Integritas', 'Komunikasi', 'Kolaborasi Tim'],
   },
   {
     number: '03',
-    title: 'Perancangan Basis Data Akademik',
-    organization: 'Proyek Akademik',
-    period: '2025',
-    category: 'DATA & DATABASE',
-    summary: 'Memodelkan data akademik relasional sebagai dasar pengelolaan data dan kebutuhan laporan perkuliahan.',
-    highlights: ['Menerapkan normalisasi dan relasi antar entitas', 'Menguji query serta indexing pada data terstruktur'],
-    stack: ['MariaDB', 'SQLite', 'DBeaver'],
+    title: 'Mahasiswa S1 Informatika',
+    organization: 'UNIVERSITAS TEKNOKRAT INDONESIA',
+    period: '2023 – SEKARANG',
+    category: 'PENDIDIKAN',
+    summary: 'Menempuh pendidikan sarjana Informatika dengan fokus pada pengembangan perangkat lunak, sistem web, dan prototipe aplikasi berbasis AI.',
+    highlights: [
+      'Mempelajari pemrograman web, arsitektur API, dan perancangan basis data relasional',
+      'Mengembangkan prototipe aplikasi web end-to-end hingga tahap proyek tugas akhir',
+    ],
+    stack: ['Rekayasa Perangkat Lunak', 'Pemrograman Web', 'Basis Data', 'Prototipe AI'],
   },
 ]
 
@@ -130,28 +138,13 @@ export const services = [
   },
   {
     number: '03',
-    title: 'Desain UI/UX & Antarmuka Responsif',
-    description: 'Antarmuka yang memprioritaskan keterbacaan, hierarki, dan kemudahan penggunaan.',
-    deliverables: ['Wireframe dan struktur halaman', 'Sistem komponen visual', 'Pengujian layout lintas perangkat'],
-  },
-]
-
-export const languages = [
-  {
-    code: 'ID',
-    name: 'Bahasa Indonesia',
-    subtitle: 'Bahasa Utama',
-    level: 'Penutur Asli / Native',
-    percentage: 100,
-    description: 'Komunikasi profesional sehari-hari, diskusi teknis pengembangan sistem, serta penulisan dokumentasi terstruktur.',
-  },
-  {
-    code: 'EN',
-    name: 'Bahasa Inggris',
-    subtitle: 'Bahasa Internasional',
-    level: 'Menengah / Intermediate',
-    percentage: 75,
-    description: 'Membaca referensi teknis, dokumentasi resmi teknologi web dan basis data, serta penulisan kode dan catatan proyek.',
+    title: 'Integrasi API & Fitur AI',
+    description: 'Menghubungkan layanan pihak ketiga, fitur berbasis AI, hingga penyiapan deployment aplikasi web.',
+    deliverables: [
+      'Integrasi REST API dan layanan eksternal',
+      'Implementasi fitur chatbot AI berbasis dokumen (RAG)',
+      'Konfigurasi deployment dan penyiapan produksi',
+    ],
   },
 ]
 

@@ -8,7 +8,6 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Timeline from './components/Timeline'
 import Services from './components/Services'
-import Languages from './components/Languages'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import './styles/shell.css'
@@ -84,7 +83,6 @@ export default function App() {
         <Projects />
         <Timeline />
         <Services />
-        <Languages />
         <Contact />
       </main>
       <Footer />
