@@ -71,7 +71,7 @@ export default function Hero() {
               ) : (
                 <img
                   className="portrait-image"
-                  src="/profile.jpeg"
+                  src="/profile-fix.jpeg"
                   alt="Potret Arga Bayu Ramadhan"
                   onError={() => setImageErrors((errors) => ({ ...errors, profile: true }))}
                 />
@@ -83,7 +83,7 @@ export default function Hero() {
                   </div>
                 ) : (
                   <img
-                    className="portrait-image"
+                    className="portrait-image portrait-image--reveal"
                     src="/spiderman.jpg"
                     alt="Gambar alternatif Spider-Man"
                     onError={() => setImageErrors((errors) => ({ ...errors, reveal: true }))}

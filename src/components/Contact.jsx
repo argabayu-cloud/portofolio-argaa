@@ -1,44 +1,78 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, Copy, Link2, Mail } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Mail, MessageCircle } from 'lucide-react'
 import { contact } from '../data/portfolioData'
 
-const icons = { email: Mail, link: Link2 }
-
 export default function Contact() {
-  const [copyState, setCopyState] = useState('Salin alamat')
+  const [copied, setCopied] = useState(false)
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(contact.email)
-      setCopyState('Alamat tersalin')
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2600)
     } catch {
-      setCopyState('Salin manual: ' + contact.email)
+      setCopied(false)
     }
   }
 
   return (
-    <section className="content-section contact-section portfolio-shell" id="kontak" aria-labelledby="contact-title">
-      <div className="contact-panel">
-        <p className="section-eyebrow"><span>07</span> — KONTAK · MARI KERJA SAMA</p>
-        <div className="contact-copy">
-          <h2 className="section-title" id="contact-title">Punya Rencana Projek?<br /><span>Mari Bicara.</span></h2>
-          <p>Ceritakan kebutuhan dan tujuan yang ingin dicapai. Kita bisa mulai dengan membahas ruang lingkup dan langkah teknis yang paling sesuai.</p>
-        </div>
-        <div className="contact-actions">
-          <a className="button button-dark" href={`mailto:${contact.email}`}>Kirim email langsung <ArrowUpRight size={16} strokeWidth={1.75} /></a>
-          <a className="button button-whatsapp" href={contact.whatsapp} target="_blank" rel="noreferrer">Chat lewat WhatsApp <ArrowUpRight size={16} strokeWidth={1.75} /></a>
-        </div>
-        <div className="contact-channels">
-          {contact.channels.map((channel) => {
-            const Icon = icons[channel.type] || ArrowUpRight
-            const isEmail = channel.type === 'email'
-            return (
-              <article className="contact-channel" key={channel.label}>
-                <div className="channel-top"><span>{channel.label}</span>{isEmail ? <Icon size={17} strokeWidth={1.75} /> : <ArrowUpRight size={16} strokeWidth={1.75} />}</div>
-                {isEmail ? <button className="channel-value copy-button" type="button" onClick={copyEmail}>{copyState === 'Alamat tersalin' ? <Check size={14} strokeWidth={1.75} /> : <Copy size={14} strokeWidth={1.75} />}<span>{channel.value}</span></button> : <a className="channel-value" href={channel.href} target="_blank" rel="noreferrer"><Icon size={14} strokeWidth={1.75} /><span>{channel.value}</span></a>}
-                {isEmail && <span className="copy-feedback" aria-live="polite">{copyState}</span>}
-              </article>
-            )
-          })}
+    <section className="content-section contact-section" id="kontak" aria-labelledby="contact-title">
+      <div className="portfolio-shell">
+        <div className="contact-panel">
+          <p className="contact-eyebrow">KONTAK · MARI KERJA SAMA</p>
+          <div className="contact-copy">
+            <h2 className="section-title" id="contact-title">Punya Rencana Projek?<br /><em>Mari Bicara.</em></h2>
+            <p>Ceritakan kebutuhan dan tujuan yang ingin dicapai. Kita bisa mulai dengan membahas ruang lingkup dan langkah teknis yang paling sesuai.</p>
+          </div>
+          <div className="contact-actions">
+            <a className="button button-dark" href={`mailto:${contact.email}`}>
+              <Mail size={15} strokeWidth={1.75} />
+              <span>Kirim email langsung</span>
+              <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
+            <a className="button button-whatsapp" href={contact.whatsapp} target="_blank" rel="noreferrer">
+              <MessageCircle size={15} strokeWidth={1.75} />
+              <span>Chat lewat WhatsApp</span>
+              <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
+          </div>
+          <div className="contact-channels">
+            {contact.channels.map((channel) => {
+              const isEmail = channel.type === 'email'
+              if (isEmail) {
+                return (
+                  <button
+                    className={`contact-channel contact-channel--button${copied ? ' is-copied' : ''}`}
+                    type="button"
+                    key={channel.label}
+                    onClick={copyEmail}
+                    aria-live="polite"
+                  >
+                    <div className="channel-top">
+                      <span>{copied ? 'ALAMAT TERSALIN' : channel.label}</span>
+                      {copied ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={1.75} />}
+                    </div>
+                    <strong className="channel-value">{channel.value}</strong>
+                  </button>
+                )
+              }
+              return (
+                <a
+                  className="contact-channel"
+                  key={channel.label}
+                  href={channel.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <div className="channel-top">
+                    <span>{channel.label}</span>
+                    <ArrowUpRight size={15} strokeWidth={1.75} />
+                  </div>
+                  <strong className="channel-value">{channel.value}</strong>
+                </a>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

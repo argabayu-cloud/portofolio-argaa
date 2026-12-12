@@ -2,26 +2,39 @@ import { ArrowDown } from 'lucide-react'
 
 const details = [
   { label: 'AREA FOKUS', value: 'Web Development & Data' },
-  { label: 'PENDIDIKAN', value: 'Teknologi Informasi' },
+  { label: 'PENDIDIKAN', value: 'S1 Informatika' },
   { label: 'DOMISILI', value: 'Bandar Lampung' },
 ]
 
 export default function About() {
   return (
-    <section className="content-section about-section portfolio-shell" id="tentang" aria-labelledby="about-title">
-      <p className="section-eyebrow"><span>01</span> — TENTANG SAYA</p>
-      <h2 className="section-title" id="about-title">Di Balik Kode <span>&amp;</span> Visi Kreatif.</h2>
-      <div className="about-editorial-single">
-        <div className="about-content-column">
-          <div className="about-body">
-            <blockquote>“Teknologi yang baik terasa sederhana karena dirancang dengan pemahaman yang tepat.”</blockquote>
-            <p>Saya Arga Bayu Ramadhan, pengembang yang tertarik pada pengembangan web, basis data, dan sistem yang membantu pekerjaan sehari-hari menjadi lebih terukur.</p>
-            <p>Dalam setiap proyek, saya mengutamakan struktur yang dapat dipahami, pengalaman yang konsisten, dan keputusan teknis yang sesuai dengan kebutuhan.</p>
+    <section className="content-section about-section" id="tentang" aria-labelledby="about-title">
+      <div className="portfolio-shell">
+        <p className="section-eyebrow">
+          <span>01</span>
+          <span className="eyebrow-line" aria-hidden="true" />
+          <span>TENTANG SAYA</span>
+        </p>
+        <h2 className="section-title" id="about-title">Di Balik Kode &amp; <em>Visi Kreatif.</em></h2>
+        <div className="about-editorial-single">
+          <div className="about-content-column">
+            <div className="about-body">
+              <blockquote>“Teknologi yang baik terasa sederhana karena dirancang dengan pemahaman yang tepat.”</blockquote>
+              <p>Saya <strong>Arga Bayu Ramadhan</strong>, pengembang yang berfokus pada <strong>pengembangan web, basis data, dan sistem digital</strong> yang membantu pekerjaan sehari-hari menjadi lebih terukur.</p>
+              <p>Dalam setiap proyek — mulai dari <em>Kopi Ceban POS</em>, <em>Patin Farm</em>, hingga perancangan <em>basis data akademik</em> — saya mengutamakan struktur kode yang jelas, pengalaman pengguna yang konsisten, serta keputusan teknis yang tepat guna.</p>
+            </div>
+            <div className="about-meta">
+              {details.map((item) => (
+                <div className="meta-chip" key={item.label}>
+                  <span>{item.label}</span>
+                  <strong>{item.value}</strong>
+                </div>
+              ))}
+            </div>
+            <a className="button button-outline about-link" href="#pengalaman">
+              LIHAT RIWAYAT PENGALAMAN SAYA <ArrowDown size={14} strokeWidth={1.75} />
+            </a>
           </div>
-          <div className="about-meta">
-            {details.map((item) => <div key={item.label}><span>{item.label}</span><strong>{item.value}</strong></div>)}
-          </div>
-          <a className="button button-outline about-link" href="#pengalaman">Lihat riwayat pengalaman 03 <ArrowDown size={15} strokeWidth={1.75} /></a>
         </div>
       </div>
     </section>
